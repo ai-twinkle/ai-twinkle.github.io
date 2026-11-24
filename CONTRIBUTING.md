@@ -16,14 +16,17 @@
 
 本專案採用 **Rolling 開發模式**。
 
-*   **`main`**: 主要分支，隨時保持可部署狀態 (Rolling Release)。所有的 Pull Request 都應該合併回此分支。
-*   **`feature/*`**: 用於開發新功能的分支 (例如: `feature/new-login-page`)。
+*   **`rolling`**: 主要開發分支。所有的 Pull Request 都應該以此分支為目標 (base branch)。
+*   **`main`**: 穩定分支，用於正式部署。僅由維護者從 `rolling` 合併更新，請勿直接對 `main` 開啟 Pull Request。
+*   **`feat/*`**: 用於開發新功能的分支 (例如: `feat/new-login-page`)。
 *   **`fix/*`**: 用於修復錯誤的分支 (例如: `fix/login-bug`)。
 
 ## 開發流程
 
-1.  為您的功能或錯誤修復創建一個新的分支：
+1.  從最新的 `rolling` 分支為您的功能或錯誤修復創建一個新的分支：
     ```bash
+    git checkout rolling
+    git pull
     git checkout -b feat/your-feature-name
     ```
     或
@@ -34,11 +37,15 @@
 2.  進行您的更改。
 
 3.  **Linting (代碼檢查) 與測試**:
-    我們使用 `husky` 來確保代碼品質。在您提交 (commit) 之前，`lint-staged` 會自動執行以檢查您的代碼風格。
-    
-    您也可以手動執行 lint 檢查：
+    我們使用 `husky` 來確保代碼品質。在您提交 (commit) 之前，`lint-staged` 會自動執行，僅檢查已 staged 的檔案。
+
+    若要手動檢查整個專案的代碼風格：
     ```bash
-    bun run lint
+    bun run lint:es:check
+    ```
+    若要同時自動修正可修正的問題：
+    ```bash
+    bun run lint:es:fix
     ```
 
 ## Commit 訊息規範
@@ -84,7 +91,7 @@ feat(auth): add login functionality
 
 1.  確保您的代碼可以構建並通過所有檢查。
 2.  如果有介面更改，請更新 `README.md`。
-3.  提交 Pull Request 到 `main` 分支。
+3.  提交 Pull Request 到 `rolling` 分支。
 4.  請遵循 Pull Request 模板中的檢查清單。
 
 ## 回報問題
