@@ -1,4 +1,9 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-exec < /dev/tty && bunx cz --hook || true
+# Only launch the interactive commitizen prompt when a terminal is attached.
+# Without this guard, `exec < /dev/tty` aborts the hook (and the commit) in
+# non-interactive environments such as GUI git clients, CI, or rebases.
+if [ -t 1 ] && (exec < /dev/tty) 2>/dev/null; then
+  exec < /dev/tty && bunx cz --hook || true
+fi
